@@ -16,8 +16,8 @@ self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   if (e.request.mode === 'navigate') {
-    // 인터넷이 되면 늘 새 화면을, 끊기면 보관한 화면을 준다.
-    e.respondWith(fetch(e.request).catch(async () => (await caches.match('/index.html')) ?? Response.error()));
+    // 인터넷이 되면 늘 새 화면을, 끊기면 보관한 화면을 준다. 브라우저가 10분 동안 옛 화면을 돌려쓰지 않게 매번 확인한다.
+    e.respondWith(fetch(e.request, { cache: 'no-cache' }).catch(async () => (await caches.match('/index.html')) ?? Response.error()));
   } else if (FILES.includes(decodeURI(url.pathname))) {
     e.respondWith(caches.match(url.pathname).then((hit) => hit ?? fetch(e.request)));
   }
