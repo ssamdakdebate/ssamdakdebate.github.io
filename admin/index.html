@@ -4,14 +4,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <!-- 이 폴더의 파일만 실행하고, 우리 서버하고만 주고받는다. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; connect-src https://cyzptyzkrgxyvyixazhj.supabase.co; img-src 'self' data: https://cyzptyzkrgxyvyixazhj.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; connect-src https://cyzptyzkrgxyvyixazhj.supabase.co; img-src 'self' data: https://cyzptyzkrgxyvyixazhj.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Face up 병원 관리</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <style>
   /* 색은 앱의 src/theme.ts와 같다. 글꼴은 웹 주소에 올렸을 때만 받는다. */
   @font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url(/fonts/Pretendard-Regular.subset.woff2) format('woff2') }
   @font-face { font-family: Pretendard; font-weight: 600; font-display: swap; src: url(/fonts/Pretendard-SemiBold.subset.woff2) format('woff2') }
   :root { color-scheme: light; --bg:#fff; --surface:#F5F6F8; --raised:#E9EBEF; --ink:#1A1C20; --muted:#6A707A; --line:#E8EAED; --brand:#0A7864; --soft:#E7F4F1; --caution:#B25309; --warn:#FDF3E7 }
-  * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Pretendard, system-ui, sans-serif; word-break:keep-all; overflow-wrap:anywhere } b { font-weight:600 }
+  * { box-sizing:border-box } [hidden] { display:none !important } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Pretendard, system-ui, sans-serif; word-break:keep-all; overflow-wrap:anywhere } b { font-weight:600 }
   main { max-width:720px; margin:0 auto; padding:0 20px 64px } header { display:flex; align-items:center; justify-content:space-between; min-height:64px } h1 { margin:0; font-size:20px } h1 span { margin-left:6px; font-size:15px; font-weight:400; color:var(--muted) }
   h2 { margin:32px 0 8px; font-size:18px } h2.big { margin:8px 0 4px; font-size:24px } p { margin:8px 0 } .muted, small { font-size:14px; color:var(--muted) }
   .card { border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0 } .row { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:end } .row > label { flex:1 1 200px } form > p { margin:16px 0 0 } .login { max-width:360px; margin:48px auto } .login button { width:100% } .login .plain { margin-top:12px } .login .plain + p { margin-top:16px }
@@ -25,9 +28,21 @@
   .tag { display:inline-block; padding:2px 10px; border-radius:8px; background:var(--raised); color:var(--ink); font-size:14px; font-weight:600 } .tag.on { background:var(--soft); color:var(--brand) } .tag.wait { background:var(--warn); color:var(--caution) }
   .promo { display:flex; flex-wrap:wrap; gap:16px } .promo img { width:112px; height:112px; object-fit:cover; border-radius:12px; background:var(--surface) } .promo > div { flex:1 1 260px; min-width:0 } .promo p { margin:4px 0; white-space:pre-wrap } .promo .row { margin-top:12px } .why { color:var(--caution) } .card details { margin:16px 0 -16px; border-bottom:0 }
   details { margin-top:16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line) } details + details { margin-top:-1px } details[open] { padding-bottom:20px } summary { display:flex; align-items:center; justify-content:space-between; min-height:56px; font-weight:600; cursor:pointer; list-style:none } summary::-webkit-details-marker { display:none } summary::after { content:'+'; color:var(--muted); font-size:22px; font-weight:400 } details[open] > summary::after { content:'−' }
+  /* 화장품: 색 견본 */
+  .dots { display:flex; gap:4px; margin-top:6px } .dots i { width:16px; height:16px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(20,22,26,.12) } .shade { display:flex; align-items:center; gap:12px } .shade input[type=color] { flex:none; width:48px; padding:6px } .shade input { margin:4px 0 } .shade button { flex:none } .shade:last-child { margin-bottom:8px } .ask { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px } .ask p { flex:1 1 200px; margin:0 }
+  /* 통계: 막대는 한 가지 색, 고른 날만 진하게 */
+  .seg { display:inline-flex; margin-top:20px; padding:4px; border-radius:12px; background:var(--surface) } .seg button { min-height:40px; border-radius:8px; background:none; color:var(--muted); font-weight:400 } .seg [aria-pressed=true] { background:var(--bg); color:var(--ink); font-weight:600; box-shadow:0 1px 3px rgba(20,22,26,.12) }
+  .lead { margin:20px 0 0 } .hero { margin:0; font-size:40px; font-weight:600; line-height:1.25 } .read { margin:12px 0 0; font-size:14px; color:var(--muted) } .read b { color:var(--ink) } .none { padding:40px 0; text-align:center }
+  .plot { display:grid; grid-template-columns:auto 1fr; column-gap:8px; margin-top:16px } .axis, .area, .dates { position:relative } .axis, .dates { font-size:13px; color:var(--muted); font-variant-numeric:tabular-nums } .axis span { position:absolute; right:0; transform:translateY(50%); line-height:1; white-space:nowrap } .area { height:180px } .area hr { position:absolute; left:0; right:0; margin:0; border:0; border-top:1px solid var(--line) }
+  .bars { position:absolute; inset:0; display:flex; touch-action:pan-y; cursor:pointer } .col { flex:1; display:flex; align-items:flex-end; justify-content:center; padding:0 1px } .col.on { background:var(--surface) } .col i { width:100%; max-width:24px; min-height:2px; border-radius:4px 4px 0 0; background:#4FA08D } .col.on i { background:var(--brand) } .dates { grid-column:2; height:28px } .dates span { position:absolute; top:8px; transform:translateX(-50%); line-height:1; white-space:nowrap } .dates span:last-child { left:auto !important; right:0; transform:none }
+  .pick { grid-template-columns:repeat(auto-fill,minmax(132px,1fr)) } .pick button { min-height:0; padding:12px; background:var(--surface); color:var(--ink); font-weight:400; text-align:left } .pick small { display:block } .pick b { font-variant-numeric:normal } .pick [aria-pressed=true] { background:var(--bg); box-shadow:inset 0 0 0 2px var(--ink) }
+  .wide { overflow-x:auto } table { border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums; white-space:nowrap } th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:right; font-weight:400 } th { color:var(--muted) } th:first-child { position:sticky; left:0; background:var(--bg); padding-left:0; text-align:left }
   #say { position:sticky; top:8px; z-index:1; margin:8px 0; padding:12px 16px; border-radius:12px; background:var(--ink); color:var(--bg) } #say:empty { display:none }
 </style>
 <main><header><h1>Face up<span>병원 관리</span></h1><div id="top"></div></header><div id="say" role="status"></div><div id="view"></div></main>
 <script src="config.js"></script>
 <script src="app.js"></script>
+<script src="stats.js"></script>
+<script src="cosmetics.js"></script>
+<script src="notify.js"></script>
 </html>

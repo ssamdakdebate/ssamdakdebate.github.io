@@ -1,7 +1,8 @@
 const { url } = window.FACEUP ?? {};
 const view = document.getElementById('view'), top_ = document.getElementById('top'), sayBox = document.getElementById('say');
 const NAMES = { buried: '쌍꺼풀 매몰법', incision: '쌍꺼풀 절개법', ptosis: '눈매교정', alar: '콧볼 축소', tip: '코끝 성형', bridge: '콧대 성형', cheekbone: '광대 축소', jawBotox: '사각턱 보톡스', chinFiller: '턱끝 필러', genioplasty: '턱끝 수술', pico: '피코토닝', rejuran: '리쥬란', shurink: '슈링크', ulthera: '울쎄라', epi: '앞트임', underEye: '눈밑지방 재배치', eyeFiller: '눈밑 필러', tearFiller: '애교살 필러', noseFiller: '코 필러', forehead: '이마 필러', lipFiller: '입술 필러', foldFiller: '팔자 필러', cheekFiller: '볼 필러', templeFiller: '관자놀이 필러', threadLift: '실리프팅', faceLipo: '얼굴 지방흡입' };
-const WHY = { login: '다시 로그인해 주세요.', no_role: '이 화면을 볼 권한이 없어요.', bad_phone: '전화번호는 숫자와 -만 써 주세요.', bad_url: '홈페이지는 https://로 시작해야 해요.', topup_used: '이미 충전한 입금 번호예요.', short_password: '비밀번호는 10자 이상이어야 해요.', same_password: '지금 쓰는 비밀번호와 다르게 정해 주세요.', weak_password: '너무 쉬운 비밀번호예요. 더 길고 어렵게 정해 주세요.', unconfirmed: '아직 확인되지 않은 계정이에요. 운영자에게 알려 주세요.', too_many: '너무 여러 번 시도했어요. 내일 다시 해 주세요.', busy: '지금은 로그인을 받지 못해요. 5분 뒤 다시 해 주세요.', login_exists: '이미 있는 이메일이거나 형식이 맞지 않아요.', bad_request: '빈칸이나 숫자를 다시 확인해 주세요.',
+const WHY = { login: '다시 로그인해 주세요.', no_role: '이 화면을 볼 권한이 없어요.', bad_phone: '전화번호는 숫자와 -만 써 주세요.', bad_url: '주소는 https://로 시작해야 해요.', topup_used: '이미 충전한 입금 번호예요.', short_password: '비밀번호는 10자 이상이어야 해요.', same_password: '지금 쓰는 비밀번호와 다르게 정해 주세요.', weak_password: '너무 쉬운 비밀번호예요. 더 길고 어렵게 정해 주세요.', unconfirmed: '아직 확인되지 않은 계정이에요. 운영자에게 알려 주세요.', too_many: '너무 여러 번 시도했어요. 내일 다시 해 주세요.', busy: '지금은 로그인을 받지 못해요. 5분 뒤 다시 해 주세요.', login_exists: '이미 있는 이메일이거나 형식이 맞지 않아요.', bad_request: '빈칸이나 숫자를 다시 확인해 주세요.',
+  bad_shades: '색을 하나는 넣고, 색마다 이름을 적어 주세요.', no_push: '알림 설정을 바꾸지 못했어요. 잠시 뒤 다시 해 주세요.', not_found: '그사이 지워졌어요. 다시 불러와 주세요.',
   bad_days: '상담하는 요일을 하나는 골라 주세요.', bad_hours: '상담이 끝나는 시간은 시작보다 늦어야 해요.', bad_time: '날짜와 시간을 다시 확인해 주세요.', bad_image: '그림은 가로와 세로가 모두 400픽셀보다 커야 해요.', bad_sale: '할인 전 가격은 이벤트 가격보다 비싸야 해요.', sale_terms: '할인하려면 할인받는 사람과 가격에 들어 있는 것을 적어 주세요.', bad_period: '끝나는 날은 오늘 뒤이고, 시작한 날부터 1년 안이어야 해요.', no_placement: '이 시술은 아직 올릴 수 없어요. 운영자에게 물어봐 주세요.', promo_changed: '그사이 병원이 내용을 고쳤어요. 새로 불러왔으니 다시 확인해 주세요.', booking_closed: '이미 취소됐거나 끝난 예약이에요.' };
 const why = (e) => (e.message === 'bad_words' ? `의료광고에 쓸 수 없는 말이 있어요: ${e.data.words.join(', ')}` : WHY[e.message] ?? '서버에 연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.');
 const DAYS = ['일', '월', '화', '수', '목', '금', '토'], dayOf = (d) => `${d} (${DAYS[new Date(`${d}T00:00:00Z`).getUTCDay()]})`;
@@ -57,7 +58,7 @@ const logout = () => { sessionStorage.removeItem('s'); location.reload(); };
 const line = (name, sub, end, state, open) => h(open ? 'button' : 'div', { className: 'line', ...(open && { type: 'button', onclick: open }) }, h('span', {}, h('b', {}, name), h('small', {}, sub)), h('span', { className: 'end' }, end ? h('b', {}, end) : null, state ? h('small', {}, state) : null));
 const lines = (all) => (all.length ? all : [h('p', { className: 'muted' }, '아직 없어요')]);
 const fold = (label, open, ...kids) => h('details', { open }, h('summary', {}, label), kids);
-/** 고른 탭. 저장한 뒤 다시 불러와도 그대로 둔다. */
+/** 고른 탭. 저장한 뒤 다시 불러와도 그대로 둔다. 내용이 함수면 그 탭을 열 때 불러온다. */
 let tab;
 function tabs(parts) {
   const body = h('div', { role: 'tabpanel' }), bar = h('div', { className: 'tabs', role: 'tablist' }, parts.map(([name, , count]) => h('button', { type: 'button', role: 'tab', onclick: () => pick(name) }, name, count ? h('i', {}, count) : null)));
@@ -65,7 +66,10 @@ function tabs(parts) {
     const i = Math.max(0, parts.findIndex((p) => p[0] === name));
     tab = parts[i][0];
     [...bar.children].forEach((b, at) => b.setAttribute('aria-selected', at === i));
-    body.replaceChildren(...parts[i][1].filter(Boolean));
+    const fill = (nodes) => body.replaceChildren(...nodes.filter(Boolean));
+    if (typeof parts[i][1] !== 'function') return fill(parts[i][1]);
+    fill([h('p', { className: 'muted' }, '불러오고 있어요')]);
+    parts[i][1]().then((nodes) => { if (tab === name) fill(nodes); }, (e) => { if (tab === name) { fill([h('p', {}, act('다시 불러오기', () => pick(name), true))]); say(why(e)); } });
   }
   pick(tab);
   return [bar, body];
@@ -129,13 +133,15 @@ async function showList(note) {
     try { await api('POST', `/promos/${p.id}/decide`, { ...body(), edited: p.edited_at }); } catch (e) { if (e.message === 'stop') return; if (e.message !== 'promo_changed') throw e; return showList(why(e)); }
     await showList(done);
   };
-  view.replaceChildren(...[
+  const clinics = [
+    pushBox(true),
     ...(wait.length ? [h('h2', {}, `확인할 홍보물 ${wait.length}개`), h('p', { className: 'muted' }, '올리기 전에 볼 것: 실제 병원 가격과 기간인지, 결과를 과장하거나 다른 병원과 비교하지 않는지, 환자 후기나 연예인 사진이 없는지. 전후 사진은 같은 사람을 같은 조건으로 찍었고, 날짜와 부작용을 적었고, 본인이 동의한 것이어야 해요.')] : []),
     ...wait.map((p) => promoCard(p, `${p.placements.clinics.name} · ${NAMES[p.placements.treatment_id] ?? ''}`, promoState(p), h('div', { className: 'row' }, act('앱에 올리기', answer(p, () => ({ ok: true }), '올렸어요. 기간 안이고 충전금이 있으면 앱에 보여요.')),
       act('돌려보내기', answer(p, () => { const reason = prompt('병원에 알려 줄 고칠 점을 적어 주세요.')?.trim(); if (!reason) throw new Error('stop'); return { ok: false, reason }; }, '돌려보냈어요.'), true)))),
     h('h2', {}, `병원 ${list.length || ''}`), ...lines(list.map((c) => line(c.name, `${c.area} · ${c.consult_fee === null ? '예약 안 받음' : `상담비 ${c.consult_fee ? won(c.consult_fee) : '무료'}`}`, won(c.balance), c.active ? '앱에 보임' : '숨김', () => { say(); tab = '클릭·충전'; showClinic(c.id).catch((e) => say(why(e))); }))),
     fold('새 병원 등록', !list.length, form('등록하기', clinicFields(), async (v) => { const c = await api('POST', '/clinics', clinicBody(v)); tab = '클릭·충전'; await showClinic(c.id); say('등록했어요. 이제 시술과 클릭 가격을 넣고 충전하세요.'); })),
-    fold('내 비밀번호 바꾸기', false, wordForm())]);
+    fold('알림', false, pushBox()), fold('내 비밀번호 바꾸기', false, wordForm())];
+  view.replaceChildren(...tabs([['병원', clinics, wait.length], ['화장품', cosmeticNodes], ['통계', statNodes]]));
   say(note);
 }
 
@@ -172,7 +178,7 @@ async function showClinic(id) {
     h('h2', { className: 'big' }, c.name), h('p', { className: 'muted' }, `남은 충전금 ${won(c.balance)} · ${c.active ? '앱에 보임' : '앱에서 숨김'}`),
     ...tabs([
       ['예약', [
-        h('p', { className: 'muted' }, c.consult_fee === null ? (me.owner ? '설정에서 상담비를 넣으면 앱에 예약 버튼이 나와요.' : '지금은 앱으로 예약을 받지 않아요. 받으려면 상담비를 정해 운영자에게 알려 주세요.') : me.owner ? '이름과 전화번호는 병원 로그인에서만 보여요.' : `상담비 ${c.consult_fee ? `${won(c.consult_fee)}은 병원이 직접 받아요` : '무료'}. 이름과 전화번호는 상담 예약에만 쓰고, 방문일 30일 뒤 여기서 지워져요.`),
+        me.owner ? null : pushBox(true), h('p', { className: 'muted' }, c.consult_fee === null ? (me.owner ? '설정에서 상담비를 넣으면 앱에 예약 버튼이 나와요.' : '지금은 앱으로 예약을 받지 않아요. 받으려면 상담비를 정해 운영자에게 알려 주세요.') : me.owner ? '이름과 전화번호는 병원 로그인에서만 보여요.' : `상담비 ${c.consult_fee ? `${won(c.consult_fee)}은 병원이 직접 받아요` : '무료'}. 이름과 전화번호는 상담 예약에만 쓰고, 방문일 30일 뒤 여기서 지워져요.`),
         ...bookingCards(bookings, reload).flat(), h('p', {}, act('새로 고침', () => reload(), true)),
       ], bookings.filter((b) => b.status === 'asked' && b.day >= today()).length],
       ['홍보물', [
@@ -191,7 +197,7 @@ async function showClinic(id) {
       ['설정', me.owner ? [
         h('h2', {}, '병원 정보'), form('저장하기', clinicFields(c), async (v) => { await api('PATCH', `/clinics/${id}`, clinicBody(v)); await reload('저장했어요.'); }),
         fold('병원 로그인 만들기', false, form('만들기', [field('email', '병원 이메일', { type: 'email', required: true, autocomplete: 'off' }), field('password', '첫 비밀번호(10자 이상)', { type: 'password', minLength: 10, required: true, autocomplete: 'new-password' })], async (v) => { await api('POST', `/clinics/${id}/login`, v); await reload('만들었어요. 병원에 이메일과 비밀번호를 따로 알려 주고 바꾸게 하세요.'); })),
-      ] : [h('h2', {}, '내 비밀번호 바꾸기'), wordForm()]],
+      ] : [h('h2', {}, '알림'), pushBox(), h('h2', {}, '내 비밀번호 바꾸기'), wordForm()]],
     ]),
   ].filter(Boolean));
   scrollTo(0, 0);
@@ -217,4 +223,5 @@ async function open() {
   }
   return session ? start() : showLogin();
 }
-if (url) open(); else say('admin/config.example.js를 config.js로 복사하고 주소를 채워 주세요.');
+// 화장품, 통계, 알림 파일까지 다 읽은 뒤에 연다.
+addEventListener('DOMContentLoaded', () => { if (url) open(); else say('admin/config.example.js를 config.js로 복사하고 주소를 채워 주세요.'); });
