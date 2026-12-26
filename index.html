@@ -7,15 +7,20 @@
     <meta name="description" content="사진을 찍으면 성형 예상 사진과 비용, 병원을 보여 줘요" />
     <!-- 정식으로 열기 전까지 검색에 나오지 않게 한다. 출시할 때 지운다. -->
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#0B0F0E" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="color-scheme" content="light" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Face up" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/Pretendard-Regular.subset.woff2" as="font" type="font/woff2" crossorigin />
     <style id="expo-reset">
-      html, body { height: 100%; margin: 0; background: #0B0F0E; }
+      /* 글꼴은 Pretendard(SIL OFL 1.1, public/fonts/LICENSE.txt). 휴대폰마다 다른 한글 글꼴을 하나로 맞춘다. */
+      @font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url(/fonts/Pretendard-Regular.subset.woff2) format('woff2'); }
+      @font-face { font-family: Pretendard; font-weight: 600; font-display: swap; src: url(/fonts/Pretendard-SemiBold.subset.woff2) format('woff2'); }
+      @font-face { font-family: Pretendard; font-weight: 700; font-display: swap; src: url(/fonts/Pretendard-Bold.subset.woff2) format('woff2'); }
+      html, body { height: 100%; margin: 0; background: #FFFFFF; }
       body { overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
       #root { display: flex; height: 100%; flex: 1; }
       /* 휴대폰 주소창이 나타나고 사라져도 아래 버튼이 가려지지 않게 한다. */
@@ -25,6 +30,6 @@
   <body>
     <noscript>자바스크립트를 켜야 쓸 수 있어요.</noscript>
     <div id="root"></div>
-  <script src="/_expo/static/js/web/__expo-metro-runtime-6e3724ee93cf01d4fc4eda69f1d718fc.js" defer></script><script src="/_expo/static/js/web/__common-eb1057f991f46f1eae2fbf54e40ef964.js" defer></script><script src="/_expo/static/js/web/entry-fbc144efa2cfd4da761fec52e432699e.js" defer></script>
+  <script src="/_expo/static/js/web/entry-ad925c7dc114dc01172c8a968c016851.js" defer></script>
 </body>
 </html>
