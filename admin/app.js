@@ -35,6 +35,14 @@ async function auth(body, path = '') {
   return d;
 }
 const enter = async (body) => { session = await auth(body); sessionStorage.setItem('s', JSON.stringify(session)); };
+/** Google로 로그인. 주소에는 한 번만 쓰는 번호만 실려 돌아오고, 이 브라우저에 둔 verifier와 함께 서버에 보내 로그인을 받는다. */
+const plain = (bytes) => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+async function google() {
+  if (/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|Line\//i.test(navigator.userAgent)) return say('이 앱 안에서는 Google이 로그인을 막아요. Chrome이나 Safari에서 열어 주세요.');
+  const verifier = plain(crypto.getRandomValues(new Uint8Array(48))), hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verifier));
+  sessionStorage.setItem('v', verifier);
+  location.assign(`${url}/auth/v1/authorize?${new URLSearchParams({ provider: 'google', redirect_to: new URL('./', location.href).href, code_challenge: plain(new Uint8Array(hash)), code_challenge_method: 's256', prompt: 'select_account' })}`);
+}
 let renewing;
 const renew = () => (renewing ??= enter({ refresh: session.refresh }).finally(() => { renewing = undefined; }));
 async function api(method, path, body, again = true) {
@@ -69,7 +77,7 @@ function showLogin() {
     await start();
   });
   enterForm.className = 'login';
-  enterForm.append(h('p', { className: 'muted' }, '병원 계정은 Face up 운영자가 만들어 드려요.'));
+  enterForm.append(act('Google로 로그인', google, true), h('p', { className: 'muted' }, '병원 계정은 Face up 운영자가 만들어 드려요.'));
   view.replaceChildren(enterForm);
 }
 const wordForm = () => form('바꾸기', [field('password', '새 비밀번호(10자 이상)', { type: 'password', minLength: 10, required: true, autocomplete: 'new-password' })], async (v) => {
@@ -200,5 +208,13 @@ async function start() {
     say(why(e));
   }
 }
-if (!url) say('admin/config.example.js를 config.js로 복사하고 주소를 채워 주세요.');
-else if (session) start(); else showLogin();
+async function open() {
+  const back = new URLSearchParams(location.search), verifier = sessionStorage.getItem('v');
+  if (back.has('code') || back.has('error')) {
+    history.replaceState(null, '', './');
+    sessionStorage.removeItem('v');
+    try { await enter({ code: back.get('code'), verifier }); } catch (e) { showLogin(); return say(['login', 'bad_request'].includes(e.message) ? 'Google 로그인을 마치지 못했어요. 다시 눌러 주세요.' : why(e)); }
+  }
+  return session ? start() : showLogin();
+}
+if (url) open(); else say('admin/config.example.js를 config.js로 복사하고 주소를 채워 주세요.');
