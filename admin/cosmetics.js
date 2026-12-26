@@ -71,7 +71,7 @@ async function cosmeticNodes() {
     h('p', { className: 'muted' }, '화장 입혀보기에 나와요. 바르는 곳마다 맨 앞의 제품을 처음에 발라요. 가격은 공식 판매처의 정가를 적어 주세요.'),
     all.length ? fold(`쿠팡 파트너스 링크 넣기 (${all.length}개 중 ${all.filter((c) => isPartner(c.url)).length}개)`, false,
       h('ol', { className: 'muted' },
-        h('li', {}, h('a', { href: 'https://partners.coupang.com', target: '_blank', rel: 'noreferrer' }, '쿠팡 파트너스'), `에 가입하고 웹사이트 주소로 ${location.origin}/makeup 을 적어요.`),
+        h('li', {}, h('a', { href: 'https://partners.coupang.com', target: '_blank', rel: 'noreferrer' }, '쿠팡 파트너스'), `에 가입하고 웹사이트 주소 2개를 적어요: ${location.origin} , ${location.origin}/makeup`),
         h('li', {}, '‘링크 생성 > 상품 링크’에서 제품을 찾아 주소를 만들고 아래에 붙여 넣어요. 비워 둔 제품은 그대로예요.'),
         h('li', {}, '저장하면 앱에 수수료 문구가 저절로 나와요. 앱의 ‘쓴 화장품’ 화면을 캡처해 쿠팡의 ‘내정보’에 등록해요.')),
       partnerForm(all, saved)) : null,
