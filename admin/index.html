@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- 이 폴더의 파일만 실행하고, 우리 서버하고만 주고받는다. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; font-src 'self'; connect-src https://cyzptyzkrgxyvyixazhj.supabase.co; img-src 'self' data: https://cyzptyzkrgxyvyixazhj.supabase.co; base-uri 'none'; form-action 'none'">
+<title>Face up 병원 관리</title>
+<style>
+  /* 색은 앱의 src/theme.ts와 같다. 글꼴은 웹 주소에 올렸을 때만 받는다. */
+  @font-face { font-family: Pretendard; font-weight: 400; font-display: swap; src: url(/fonts/Pretendard-Regular.subset.woff2) format('woff2') }
+  @font-face { font-family: Pretendard; font-weight: 600; font-display: swap; src: url(/fonts/Pretendard-SemiBold.subset.woff2) format('woff2') }
+  :root { color-scheme: light; --bg:#fff; --surface:#F5F6F8; --raised:#E9EBEF; --ink:#1A1C20; --muted:#6A707A; --line:#E8EAED; --brand:#0A7864; --soft:#E7F4F1; --caution:#B25309; --warn:#FDF3E7 }
+  * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 Pretendard, system-ui, sans-serif; word-break:keep-all; overflow-wrap:anywhere } b { font-weight:600 }
+  main { max-width:720px; margin:0 auto; padding:0 20px 64px } header { display:flex; align-items:center; justify-content:space-between; min-height:64px } h1 { margin:0; font-size:20px } h1 span { margin-left:6px; font-size:15px; font-weight:400; color:var(--muted) }
+  h2 { margin:32px 0 8px; font-size:18px } h2.big { margin:8px 0 4px; font-size:24px } p { margin:8px 0 } .muted, small { font-size:14px; color:var(--muted) }
+  .card { border:1px solid var(--line); border-radius:12px; padding:16px; margin:12px 0 } .row { display:flex; flex-wrap:wrap; gap:12px 16px; align-items:end } .row > label { flex:1 1 200px } form > p { margin:16px 0 0 } .login { max-width:360px; margin:48px auto } .login button { width:100% }
+  label { display:block; font-size:14px; color:var(--muted) } input, select, textarea { width:100%; min-height:48px; margin-top:4px; padding:10px 14px; border:1px solid #D5D8DE; border-radius:12px; background:var(--bg); color:var(--ink); font:inherit } input[type=file] { border:0; padding:10px 0 }
+  input[type=checkbox] { width:22px; min-height:22px; height:22px; margin:0 8px 0 0; accent-color:var(--ink) } .check { display:flex; align-items:center; min-height:48px; font-size:16px; color:var(--ink) } .days { display:flex; flex-wrap:wrap; gap:0 16px } fieldset { flex:1 1 100%; border:0; margin:0; padding:0 } legend { padding:0; font-size:14px; color:var(--muted) }
+  button { min-height:48px; padding:0 20px; border:1px solid transparent; border-radius:12px; background:var(--ink); color:var(--bg); font:inherit; font-weight:600; cursor:pointer } button.plain { background:var(--bg); border-color:#D5D8DE; color:var(--ink) } button.link { min-height:44px; padding:0; background:none; color:var(--muted); font-weight:400 } button:active { opacity:.7 } button:disabled { opacity:.4 }
+  :focus-visible { outline:2px solid var(--brand); outline-offset:2px }
+  .tabs { display:flex; margin:16px -20px 0; padding:0 20px; border-bottom:1px solid var(--line) } .tabs button { flex:1; padding:0 4px; border-radius:0; background:none; color:var(--muted); white-space:nowrap } .tabs [aria-selected=true] { color:var(--ink); box-shadow:inset 0 -2px var(--ink) } .tabs i { display:inline-block; min-width:20px; margin-left:4px; padding:0 6px; border-radius:10px; background:var(--caution); color:#fff; font-size:13px; font-style:normal; line-height:20px }
+  .line { display:flex; align-items:center; gap:12px; width:100%; min-height:64px; padding:10px 0; border:0; border-bottom:1px solid var(--line); border-radius:0; background:none; color:var(--ink); font-weight:400; text-align:left } .line > span:first-child { flex:1 } .line small { display:block } .line .end { text-align:right; font-variant-numeric:tabular-nums } button.line::after { content:'›'; color:var(--muted); font-size:22px }
+  .sums { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin:16px 0 } .sums div { padding:12px 16px; border-radius:12px; background:var(--surface) } .sums b { display:block; font-size:20px; font-variant-numeric:tabular-nums }
+  .tag { display:inline-block; padding:2px 10px; border-radius:8px; background:var(--raised); color:var(--ink); font-size:14px; font-weight:600 } .tag.on { background:var(--soft); color:var(--brand) } .tag.wait { background:var(--warn); color:var(--caution) }
+  .promo { display:flex; flex-wrap:wrap; gap:16px } .promo img { width:112px; height:112px; object-fit:cover; border-radius:12px; background:var(--surface) } .promo > div { flex:1 1 260px; min-width:0 } .promo p { margin:4px 0; white-space:pre-wrap } .promo .row { margin-top:12px } .why { color:var(--caution) } .card details { margin:16px 0 -16px; border-bottom:0 }
+  details { margin-top:16px; border-top:1px solid var(--line); border-bottom:1px solid var(--line) } details + details { margin-top:-1px } details[open] { padding-bottom:20px } summary { display:flex; align-items:center; justify-content:space-between; min-height:56px; font-weight:600; cursor:pointer; list-style:none } summary::-webkit-details-marker { display:none } summary::after { content:'+'; color:var(--muted); font-size:22px; font-weight:400 } details[open] > summary::after { content:'−' }
+  #say { position:sticky; top:8px; z-index:1; margin:8px 0; padding:12px 16px; border-radius:12px; background:var(--ink); color:var(--bg) } #say:empty { display:none }
+</style>
+<main><header><h1>Face up<span>병원 관리</span></h1><div id="top"></div></header><div id="say" role="status"></div><div id="view"></div></main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</html>

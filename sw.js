@@ -16,7 +16,8 @@ self.addEventListener('activate', (e) => {
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // 병원 관리자 화면은 늘 인터넷에서 새로 받는다.
+  if (e.request.method !== 'GET' || url.origin !== location.origin || /^\/admin(\/|$)/.test(url.pathname)) return;
   if (e.request.mode === 'navigate') {
     // 인터넷이 되면 늘 새 화면을, 끊기면 보관한 화면을 준다. 브라우저가 10분 동안 옛 화면을 돌려쓰지 않게 매번 확인한다.
     e.respondWith(fetch(e.request, { cache: 'no-cache' }).catch(async () => (await caches.match('/index.html')) ?? Response.error()));
