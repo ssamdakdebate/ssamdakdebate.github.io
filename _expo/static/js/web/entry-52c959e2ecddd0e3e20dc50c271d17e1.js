@@ -2003,37 +2003,37 @@ function smooth(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3
 
 /**
  * 오른쪽 귀의 모양. 길이는 얼굴 너비가 1이고, 뿌리(0,0)에서 위로 자란다. x가 크면 바깥쪽이다.
- * line은 뿌리(v=0)에서 끝(v=1)까지의 가운데 줄, half는 그 자리의 너비의 반, at은 머리에서 뿌리가 있는 자리(얼굴 가운데에서 잰 [옆, 위]), lean은 기울기(도).
+ * line은 뿌리(v=0)에서 끝(v=1)까지의 가운데 줄, half는 그 자리의 너비의 반, at은 머리에서 뿌리가 있는 자리(얼굴 가운데에서 잰 [옆, 위]), lean은 기울기(도), top은 다 얹었을 때 맨 위의 높이(얼굴 가운데에서).
  * coat는 겉의 털색(u는 가운데 0, 바깥 1, 안쪽 -1), inner는 귓속의 너비, skin은 귓속 색, tuft는 귓속에 난 털색, hair는 [털 길이, 굵기, 빽빽함]
  */
 var EARS = {
   cat: {
-    at: [0.35, 0.79], lean: 17, line: function (v) { return [0.03 * v * v, 0.41 * v]; },
+    at: [0.35, 0.79], lean: 17, top: 1.22, line: function (v) { return [0.03 * v * v, 0.41 * v]; },
     half: function (v) { return 0.205 * Math.pow(1 - v, 0.86) * (1 + 0.5 * v * (1 - v)) + 0.006; },
     coat: function (u, v) { return mixed([74, 70, 72], [128, 121, 120], smooth(0.1, 0.9, v) * 0.5 + 0.25 * u); }, inner: 0.66, skin: [214, 158, 152], tuft: [226, 216, 208], hair: [0.062, 0.0052, 1],
   },
   fox: {
-    at: [0.35, 0.8], lean: 13, line: function (v) { return [0.05 * v * v, 0.53 * v]; },
+    at: [0.35, 0.8], lean: 13, top: 1.36, line: function (v) { return [0.05 * v * v, 0.53 * v]; },
     half: function (v) { return 0.2 * Math.pow(1 - v, 0.8) * (1 + 0.62 * v * (1 - v)) + 0.006; },
     coat: function (u, v) { return mixed(mixed([188, 96, 42], [222, 132, 66], 0.5 + 0.4 * u), [46, 34, 32], smooth(0.58, 0.86, v)); }, inner: 0.7, skin: [120, 84, 72], tuft: [244, 230, 212], hair: [0.082, 0.0054, 1.1],
   },
   dog: {
-    at: [0.3, 0.85], lean: 0, line: function (v) { var a = Math.min(1, v / 0.4); return [0.25 * Math.sin(a * 1.5708) + 0.06 * smooth(0.4, 1, v), 0.085 * Math.sin(a * 2.4) - 0.6 * smooth(0.26, 1.16, v)]; },
+    at: [0.3, 0.85], lean: 0, top: 1.08, line: function (v) { var a = Math.min(1, v / 0.4); return [0.25 * Math.sin(a * 1.5708) + 0.06 * smooth(0.4, 1, v), 0.085 * Math.sin(a * 2.4) - 0.6 * smooth(0.26, 1.16, v)]; },
     half: function (v) { return 0.045 + 0.1 * smooth(0, 0.62, v) - 0.13 * Math.pow(clamp((v - 0.66) / 0.34, 0, 1), 2.2); },
     coat: function (u, v) { return mixed(mixed([214, 168, 116], [156, 102, 60], smooth(0.22, 0.95, v)), [104, 64, 38], 0.4 * smooth(0.1, 1, u) + 0.2 * smooth(0.16, 0.3, v) * smooth(0.46, 0.3, v)); }, inner: 0, hair: [0.09, 0.005, 1.35], root: 0.15,
   },
   rabbit: {
-    at: [0.215, 0.9], lean: 9, line: function (v) { return [0.05 * v * v, 0.78 * v]; },
+    at: [0.215, 0.9], lean: 9, top: 1.7, line: function (v) { return [0.05 * v * v, 0.78 * v]; },
     half: function (v) { return 0.118 * Math.pow(Math.sin(Math.PI * clamp(0.16 + 0.84 * v, 0, 1)), 0.62) + 0.004; },
     coat: function (u, v) { return mixed([238, 230, 222], [250, 246, 241], 0.5 + 0.4 * u); }, inner: 0.62, skin: [240, 178, 172], tuft: [252, 240, 234], hair: [0.05, 0.005, 1],
   },
   deer: {
-    at: [0.47, 0.66], lean: 58, line: function (v) { return [0.02 * Math.sin(v * 3), 0.44 * v]; },
+    at: [0.47, 0.66], lean: 58, top: 1.35, line: function (v) { return [0.02 * Math.sin(v * 3), 0.44 * v]; },
     half: function (v) { return 0.118 * Math.pow(Math.sin(Math.PI * clamp(0.13 + 0.87 * v, 0, 1)), 0.72) + 0.004; },
     coat: function (u, v) { return mixed([158, 104, 62], [122, 78, 48], smooth(0.5, 1, v) * 0.8 - 0.1 * u); }, inner: 0.72, skin: [226, 182, 160], tuft: [246, 234, 218], hair: [0.055, 0.005, 1], horn: true,
   },
   bear: {
-    at: [0.39, 0.78], lean: 24, line: function (v) { return [0, 0.31 * v]; },
+    at: [0.39, 0.78], lean: 24, top: 1.12, line: function (v) { return [0, 0.31 * v]; },
     half: function (v) { return 0.172 * Math.pow(Math.max(0, 1 - Math.pow(clamp(v * 1.42 - 0.42, -0.3, 1), 2)), 0.5) + 0.004; },
     coat: function (u, v) { return mixed([116, 74, 48], [148, 98, 64], smooth(0.2, 1, v) * 0.6 + 0.15 * u); }, inner: 0.6, skin: [172, 118, 92], tuft: [196, 148, 116], hair: [0.056, 0.0056, 1.1],
   },
@@ -2369,8 +2369,8 @@ function calmComb(m, last, moved) {
 }
 `},1442,[]);
 __d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"duoSource",{enumerable:!0,get:function(){return t}});const t=String.raw`
-/** 한 사람. face는 지금 얼굴 자리, met은 마지막으로 본 때, coat는 귀가 보이는 정도, faces와 tops는 재는 중인 값, crown은 머리 높이, ears와 name은 얹는 것 */
-function mate() { return { face: null, calm: steady(), met: 0, coat: 0, faces: [], tops: [], crown: 0, ears: null, name: '' }; }
+/** 한 사람. face는 지금 얼굴 자리, met은 마지막으로 본 때, coat는 귀가 보이는 정도, faces와 tops는 재는 중인 값, crown은 머리 높이, ears와 name은 얹는 것, high는 이름표를 귀 위에 달았는지 */
+function mate() { return { face: null, calm: steady(), met: 0, coat: 0, faces: [], tops: [], crown: 0, ears: null, name: '', high: false }; }
 function middleOf(p) { return { x: (p[234].x + p[454].x) / 2, y: (p[234].y + p[454].y) / 2 }; }
 /** 찾은 얼굴을 왼쪽부터 늘어놓는다. 한 얼굴을 두 번 찾은 것은 하나로 친다. */
 function lineUp(found) {
@@ -2395,12 +2395,15 @@ function around(two, crowns) {
   var l = Math.min(b[0].l, b[1].l), r = Math.max(b[0].r, b[1].r), t = Math.min(b[0].t, b[1].t), d = Math.max(b[0].d, b[1].d), y = (t + d) / 2;
   return { f: (b[0].f + b[1].f) / 2, x: (l + r) / 2, y: y, half: (r - l) / 2, up: y - t, down: d - y, low: Math.max(b[0].e, b[1].e) - y };
 }
-/** 턱 아래에 이름표를 단다. 맨 아래의 안내 글은 가리지 않는다. least는 가장 작은 글자 크기 */
+/** 턱 아래에 이름표를 단다. 얼굴이 화면 아래쪽에 있어서 입을 가리게 되면 귀 위에 단다. 맨 아래의 안내 글은 가리지 않는다. least는 가장 작은 글자 크기 */
 function tagOn(g, m, h, k, least, alpha) {
   if (!m.name || alpha <= 0) return;
-  var s = Math.max(least, h.w * k * 0.13), at = h.at(0, h.of(m.face[152])[1] + 0.05, 0), r = s * 0.95, w, x, y;
+  var s = Math.max(least, h.w * k * 0.13), r = s * 0.95, end = g.canvas.height * 0.9 - r, at = h.at(0, h.of(m.face[152])[1] + 0.05, 0), y = at[1] * k + r, w, x;
+  // 오르내리지 않게, 올린 이름표는 턱 아래에 다 들어갈 때 내린다.
+  m.high = m.high ? y > end : end - r < m.face[17].y * k;
+  if (m.high) { at = h.at(0, -(m.ears ? EARS[m.ears.kind].top : 1.1) - m.crown - 0.05, 0); y = Math.max(at[1] * k - r, r * 1.5); }
   g.font = '700 ' + s + 'px ' + FONT; w = g.measureText(m.name).width / 2 + s * 0.2;
-  x = clamp(at[0] * k, w + r + s / 2, g.canvas.width - w - r - s / 2); y = Math.min(at[1] * k + r, g.canvas.height * 0.9 - r);
+  x = clamp(at[0] * k, w + r + s / 2, g.canvas.width - w - r - s / 2); y = Math.min(y, end);
   g.globalAlpha = alpha; g.fillStyle = '#fff'; g.beginPath(); g.arc(x - w, y, r, Math.PI / 2, Math.PI * 1.5); g.arc(x + w, y, r, -Math.PI / 2, Math.PI / 2); g.closePath(); g.fill();
   g.fillStyle = INK; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(m.name, x, y + s * 0.06); g.globalAlpha = 1;
 }`},1443,[]);
