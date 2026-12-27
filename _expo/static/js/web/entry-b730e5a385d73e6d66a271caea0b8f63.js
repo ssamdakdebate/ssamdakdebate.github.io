@@ -1898,7 +1898,8 @@ function dim(c) { return !c.skin || c.skin[0] * 0.3 + c.skin[1] * 0.6 + c.skin[2
 function raw(found) { var W = video.videoWidth, H = video.videoHeight, k = view[2] * W / small.width; return found.map(function (p) { return { x: view[0] * W + p.x * k, y: (view[1] + p.y / small.height * view[3]) * H, z: p.z * k }; }); }
 /** 화면에서 얼굴이 어디 있는지 알려 주고, 바로 보고 있으면 모양과 색을 모은다. */
 function stand(found, dt) {
-  var r = wide(face) / Math.min(small.width, small.height * 0.8);
+  // 귀나 천은 얼굴 위아래에 자리가 더 필요하다. 시술과 머리색은 낮은 화면에서도 얼굴이 다 보이면 된다.
+  var r = wide(face) / Math.min(small.width, small.height * (test === 'animal' || test === 'tone' ? 0.8 : 0.95));
   if (r > 0.72) return 'near'; if (r < 0.2) return 'far'; if (hair && hair.part < 0.004) return 'hair';
   if (!gauge) return test === 'animal' && headOf(face).at(0, -1.18 - crown, 0)[1] < 0 ? 'top' : 'good';
   if (!upright(face, 14)) return 'turn';
