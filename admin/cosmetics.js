@@ -1,5 +1,5 @@
-/** 화장 입혀보기에 나오는 화장품. 앱의 src/content/cosmetics.ts와 같은 차례다. */
-const PLACES = { lip: '입술', cheek: '볼', eye: '눈', brow: '눈썹', skin: '피부' };
+/** 화장 입혀보기에 나오는 화장품과 머리색 바꿔 보기에 나오는 염색약. 앱의 src/content/cosmetics.ts와 같은 차례다. */
+const PLACES = { lip: '입술', cheek: '볼', eye: '눈', brow: '눈썹', skin: '피부', hair: '머리(염색약)' };
 
 /** 쿠팡 파트너스에서 만든 링크. 함께 복사된 글이나 태그 속에서도 찾는다. 그냥 쿠팡 주소로는 팔려도 수수료가 없다. */
 const PARTNER = /https:\/\/(link\.coupang\.com|coupa\.ng)\/[^\s"'<>]+/, isPartner = (link) => link?.match(PARTNER)?.index === 0;
@@ -35,7 +35,7 @@ function shadeRows(shades) {
     list.append(row);
   };
   shades.forEach(add);
-  const node = h('fieldset', {}, h('legend', {}, '색. 맨 위의 색을 처음에 발라요'), list, h('button', { type: 'button', className: 'plain', onclick: () => add({ name: '', color: '#d15b53' }) }, '색 더하기'));
+  const node = h('fieldset', {}, h('legend', {}, '색. 화장품은 맨 위의 색을 처음에 발라요'), list, h('button', { type: 'button', className: 'plain', onclick: () => add({ name: '', color: '#d15b53' }) }, '색 더하기'));
   return { node, read: () => [...list.children].map((row) => ({ color: row.children[0].value, name: row.children[1].value })) };
 }
 
@@ -68,14 +68,14 @@ async function cosmeticNodes() {
     return node;
   };
   return [
-    h('p', { className: 'muted' }, '화장 입혀보기에 나와요. 바르는 곳마다 맨 앞의 제품을 처음에 발라요. 가격은 공식 판매처의 정가를 적어 주세요.'),
+    h('p', { className: 'muted' }, '화장품은 화장 입혀보기에 나오고, 바르는 곳마다 맨 앞의 제품을 처음에 발라요. 염색약은 머리색 바꿔 보기에 나오고, 고른 색과 가장 비슷한 색을 앱이 찾아 줘요. 가격은 공식 판매처의 정가를 적어 주세요.'),
     all.length ? fold(`쿠팡 파트너스 링크 넣기 (${all.length}개 중 ${all.filter((c) => isPartner(c.url)).length}개)`, false,
       h('ol', { className: 'muted' },
-        h('li', {}, h('a', { href: 'https://partners.coupang.com', target: '_blank', rel: 'noreferrer' }, '쿠팡 파트너스'), `에 가입하고 웹사이트 주소 2개를 적어요: ${location.origin} , ${location.origin}/makeup`),
+        h('li', {}, h('a', { href: 'https://partners.coupang.com', target: '_blank', rel: 'noreferrer' }, '쿠팡 파트너스'), `에 가입하고 웹사이트 주소 3개를 적어요: ${location.origin} , ${location.origin}/makeup , ${location.origin}/dye`),
         h('li', {}, '‘링크 생성 > 상품 링크’에서 제품을 찾아 주소를 만들고 아래에 붙여 넣어요. 비워 둔 제품은 그대로예요.'),
         h('li', {}, '저장하면 앱에 수수료 문구가 저절로 나와요. 앱의 ‘쓴 화장품’ 화면을 캡처해 쿠팡의 ‘내정보’에 등록해요.')),
       partnerForm(all, saved)) : null,
     ...Object.entries(PLACES).flatMap(([kind, label]) => [h('h2', {}, label), ...lines(all.filter((c) => c.kind === kind).map(row))]),
-    fold('새 화장품 넣기', !all.length, cosmeticForm(null, async (v) => { await api('POST', '/cosmetics', v); await saved('넣었어요. 앱을 새로 열면 보여요.'); })),
+    fold('새 화장품이나 염색약 넣기', !all.length, cosmeticForm(null, async (v) => { await api('POST', '/cosmetics', v); await saved('넣었어요. 앱을 새로 열면 보여요.'); })),
   ];
 }
