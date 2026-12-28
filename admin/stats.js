@@ -2,7 +2,7 @@
 const count = (unit) => (n) => `${n.toLocaleString('ko-KR')}${unit}`;
 const usd = (n) => `$${n.toLocaleString('ko-KR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 const METRICS = [
-  ['visits', '앱을 연 사람', count('명')], ['shared', '공유로 온 사람', count('명')], ['people', '새 이용자', count('명')], ['photos', '사진 분석', count('번')], ['bookings', '상담 예약', count('건')],
+  ['visits', '앱을 연 사람', count('명')], ['shared', '공유로 온 사람', count('명')], ['people', '새 이용자', count('명')], ['joins', '로그인 가입', count('명')], ['welcome', '소개 화면을 본 사람', count('명')], ['photos', '사진 분석', count('번')], ['bookings', '상담 예약', count('건')],
   ['clicks', '병원 클릭', count('번')], ['income', '광고 수입', won], ['cost', '예상 AI 비용', usd], ['shop', '화장품 구매 버튼', count('번')],
 ];
 /** 고른 숫자와 기간. 다른 탭에 다녀와도 그대로 둔다. */

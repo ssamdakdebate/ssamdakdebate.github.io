@@ -1,7 +1,7 @@
 const { url } = window.FACEUP ?? {};
 const view = document.getElementById('view'), top_ = document.getElementById('top'), sayBox = document.getElementById('say');
 const NAMES = { buried: '쌍꺼풀 매몰법', incision: '쌍꺼풀 절개법', ptosis: '눈매교정', alar: '콧볼 축소', tip: '코끝 성형', bridge: '콧대 성형', cheekbone: '광대 축소', jawBotox: '사각턱 보톡스', chinFiller: '턱끝 필러', genioplasty: '턱끝 수술', pico: '피코토닝', rejuran: '리쥬란', shurink: '슈링크', ulthera: '울쎄라', epi: '앞트임', underEye: '눈밑지방 재배치', eyeFiller: '눈밑 필러', tearFiller: '애교살 필러', noseFiller: '코 필러', forehead: '이마 필러', lipFiller: '입술 필러', foldFiller: '팔자 필러', cheekFiller: '볼 필러', templeFiller: '관자놀이 필러', threadLift: '실리프팅', faceLipo: '얼굴 지방흡입' };
-const WHY = { login: '다시 로그인해 주세요.', no_role: '이 화면을 볼 권한이 없어요.', bad_phone: '전화번호는 숫자와 -만 써 주세요.', bad_url: '주소는 https://로 시작해야 해요.', topup_used: '이미 충전한 입금 번호예요.', short_password: '비밀번호는 10자 이상이어야 해요.', same_password: '지금 쓰는 비밀번호와 다르게 정해 주세요.', weak_password: '너무 쉬운 비밀번호예요. 더 길고 어렵게 정해 주세요.', unconfirmed: '아직 확인되지 않은 계정이에요. 운영자에게 알려 주세요.', too_many: '너무 여러 번 시도했어요. 내일 다시 해 주세요.', busy: '지금은 로그인을 받지 못해요. 5분 뒤 다시 해 주세요.', login_exists: '이미 있는 이메일이거나 형식이 맞지 않아요.', bad_request: '빈칸이나 숫자를 다시 확인해 주세요.',
+const WHY = { login: '다시 로그인해 주세요.', no_role: '이 화면을 볼 권한이 없어요.', bad_phone: '전화번호는 숫자와 -만 써 주세요.', bad_reg: '사업자등록번호를 000-00-00000처럼 써 주세요.', bad_email: '이메일을 다시 확인해 주세요.', bad_url: '주소는 https://로 시작해야 해요.', topup_used: '이미 충전한 입금 번호예요.', short_password: '비밀번호는 10자 이상이어야 해요.', same_password: '지금 쓰는 비밀번호와 다르게 정해 주세요.', weak_password: '너무 쉬운 비밀번호예요. 더 길고 어렵게 정해 주세요.', unconfirmed: '아직 확인되지 않은 계정이에요. 운영자에게 알려 주세요.', too_many: '너무 여러 번 시도했어요. 내일 다시 해 주세요.', busy: '지금은 로그인을 받지 못해요. 5분 뒤 다시 해 주세요.', login_exists: '이미 있는 이메일이거나 형식이 맞지 않아요.', bad_request: '빈칸이나 숫자를 다시 확인해 주세요.',
   bad_shades: '색을 하나는 넣고, 색마다 이름을 적어 주세요.', plain_coupang: '이 주소로는 팔려도 수수료가 없어요. 쿠팡 파트너스에서 만든 link.coupang.com 주소를 넣어 주세요.', no_push: '알림 설정을 바꾸지 못했어요. 잠시 뒤 다시 해 주세요.', not_found: '그사이 지워졌어요. 다시 불러와 주세요.',
   bad_days: '상담하는 요일을 하나는 골라 주세요.', bad_hours: '상담이 끝나는 시간은 시작보다 늦어야 해요.', bad_time: '날짜와 시간을 다시 확인해 주세요.', bad_image: '그림은 가로와 세로가 모두 400픽셀보다 커야 해요.', bad_sale: '할인 전 가격은 이벤트 가격보다 비싸야 해요.', sale_terms: '할인하려면 할인받는 사람과 가격에 들어 있는 것을 적어 주세요.', bad_period: '끝나는 날은 오늘 뒤이고, 시작한 날부터 1년 안이어야 해요.', no_placement: '이 시술은 아직 올릴 수 없어요. 운영자에게 물어봐 주세요.', promo_changed: '그사이 병원이 내용을 고쳤어요. 새로 불러왔으니 다시 확인해 주세요.', booking_closed: '이미 취소됐거나 끝난 예약이에요.' };
 const why = (e) => (e.message === 'bad_words' ? `의료광고에 쓸 수 없는 말이 있어요: ${e.data.words.join(', ')}` : WHY[e.message] ?? '서버에 연결하지 못했어요. 인터넷을 확인하고 다시 해 주세요.');
@@ -61,7 +61,7 @@ const fold = (label, open, ...kids) => h('details', { open }, h('summary', {}, l
 /** 고른 탭. 저장한 뒤 다시 불러와도 그대로 둔다. 내용이 함수면 그 탭을 열 때 불러온다. */
 let tab;
 function tabs(parts) {
-  const body = h('div', { role: 'tabpanel' }), bar = h('div', { className: 'tabs', role: 'tablist' }, parts.map(([name, , count]) => h('button', { type: 'button', role: 'tab', onclick: () => pick(name) }, name, count ? h('i', {}, count) : null)));
+  const body = h('div', { role: 'tabpanel' }), bar = h('div', { className: 'tabs', role: 'tablist' }, parts.map(([name, , count]) => h('button', { type: 'button', role: 'tab', onclick: () => { say(); pick(name); } }, name, count ? h('i', {}, count) : null)));
   function pick(name) {
     const i = Math.max(0, parts.findIndex((p) => p[0] === name));
     tab = parts[i][0];
@@ -128,7 +128,7 @@ const promoCard = (p, where, state, ...more) => h('div', { className: 'card prom
 const act = (label, run, plain) => h('button', { type: 'button', className: plain ? 'plain' : '', onclick: async (ev) => { ev.target.disabled = true; say(); try { await run(); } catch (e) { say(why(e)); } ev.target.disabled = false; } }, label);
 
 async function showList(note) {
-  const [list, wait] = await Promise.all([api('GET', '/clinics'), api('GET', '/promos')]);
+  const [list, wait, asked] = await Promise.all([api('GET', '/clinics'), api('GET', '/promos'), api('GET', '/inquiries')]);
   const answer = (p, body, done) => async () => {
     try { await api('POST', `/promos/${p.id}/decide`, { ...body(), edited: p.edited_at }); } catch (e) { if (e.message === 'stop') return; if (e.message !== 'promo_changed') throw e; return showList(why(e)); }
     await showList(done);
@@ -141,7 +141,7 @@ async function showList(note) {
     h('h2', {}, `병원 ${list.length || ''}`), ...lines(list.map((c) => line(c.name, `${c.area} · ${c.consult_fee === null ? '예약 안 받음' : `상담비 ${c.consult_fee ? won(c.consult_fee) : '무료'}`}`, won(c.balance), c.active ? '앱에 보임' : '숨김', () => { say(); tab = '클릭·충전'; showClinic(c.id).catch((e) => say(why(e))); }))),
     fold('새 병원 등록', !list.length, form('등록하기', clinicFields(), async (v) => { const c = await api('POST', '/clinics', clinicBody(v)); tab = '클릭·충전'; await showClinic(c.id); say('등록했어요. 이제 시술과 클릭 가격을 넣고 충전하세요.'); })),
     fold('알림', false, pushBox()), fold('내 비밀번호 바꾸기', false, wordForm())];
-  view.replaceChildren(...tabs([['병원', clinics, wait.length], ['화장품', cosmeticNodes], ['통계', statNodes]]));
+  view.replaceChildren(...tabs([['병원', clinics, wait.length], ['문의', askNodes(asked), asked.filter((x) => !x.answer).length], ['화장품', cosmeticNodes], ['통계', statNodes], ['사이트 정보', aboutNodes]]));
   say(note);
 }
 
@@ -223,5 +223,5 @@ async function open() {
   }
   return session ? start() : showLogin();
 }
-// 화장품, 통계, 알림 파일까지 다 읽은 뒤에 연다.
-addEventListener('DOMContentLoaded', () => { if (url) open(); else say('admin/config.example.js를 config.js로 복사하고 주소를 채워 주세요.'); });
+// 화장품, 문의, 통계, 알림 파일까지 다 읽은 뒤에 연다.
+addEventListener('DOMContentLoaded', () => { if (window.LEAVING) return; if (url) open(); else say('admin/config.example.js를 config.js로 복사하고 주소를 채워 주세요.'); });

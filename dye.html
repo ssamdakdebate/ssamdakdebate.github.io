@@ -3,8 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Face up</title>
-    <meta name="description" content="사진을 찍으면 성형 예상 사진과 비용, 병원을 보여 줘요" />
+    <title>나에게 어울리는 머리색은? · Face up</title>
+    <script>
+      // 처음 온 사람에게는 소개 화면을 먼저 보여 준다. 앱을 써 봤거나 소개를 본 사람, 홈 화면에 추가한 앱은 바로 연다.
+      try {
+        if (location.pathname === '/' && !localStorage.getItem('faceup.seen') && !localStorage.getItem('faceup.v3') && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches) location.replace('/welcome' + location.search);
+      } catch {}
+    </script>
+    <meta name="description" content="카메라로 바로 바꿔 보는 머리색" />
     <!-- 카카오톡 같은 곳에 주소를 보냈을 때 보이는 미리보기. 그림은 AI로 만든 가상 얼굴이다. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Face up" />
@@ -16,7 +22,7 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="ko_KR" />
     <meta name="twitter:card" content="summary_large_image" />
-    <!-- 정식으로 열기 전까지 검색에 나오지 않게 한다. 출시할 때 지운다. -->
+    <!-- 정식으로 열기 전까지 검색에 나오지 않게 한다. SEARCH=1로 만들면 빠진다. -->
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#FFFFFF" />
     <meta name="color-scheme" content="light" />
@@ -41,6 +47,6 @@
   <body>
     <noscript>자바스크립트를 켜야 쓸 수 있어요.</noscript>
     <div id="root"></div>
-  <script src="/_expo/static/js/web/entry-e6ac587cf19f06731fa1e090ed7a9696.js" defer></script>
+  <script src="/_expo/static/js/web/entry-ea4af4f0edcc28088722d4ff63c80a53.js" defer></script>
 </body>
 </html>
